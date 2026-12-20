@@ -196,3 +196,38 @@ footer a {
         padding: 15px;
     }
 }
+/* Homepage action buttons on the first page*/
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    border: 1px solid #60a5fa;
+    color: #93c5fd;
+}
+
+.btn-secondary:hover {
+    background-color: #1e293b;
+}
