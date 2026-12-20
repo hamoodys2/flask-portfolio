@@ -4,16 +4,14 @@ import os
 
 app = Flask(__name__)
 
-app.config['MAIL_USERNAME'] = os.getenv('hamoodys2@gmail.com')
-app.config['MAIL_PASSWORD'] = os.getenv('lfkg gipx tzpo rcoy')
-
+app.secret_key = os.getenv('SECRET_KEY')
 
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'hamoodys2@gmail.com'
-app.config['MAIL_PASSWORD'] = 'lfkggipxtzporcoy'
-app.config['MAIL_DEFAULT_SENDER'] = 'hamoodys3@yahoo.com'
+app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_USERNAME')
 
 mail = Mail(app)
 
@@ -44,7 +42,8 @@ def contact():
         message = request.form['message']
 
         msg = Message(subject=f"New Contact Form Submission from {name}",
-                      sender=email,
+                      sender=app.config['MAIL_USERNAME'],
+                      reply_to=email,
                       recipients=['hamoodys2@gmail.com'],
                       body=f"Name: {name}\nEmail: {email}\n\nMessage:\n{message}")
 
@@ -58,11 +57,7 @@ def contact():
     return render_template('contact.html')
 
 if __name__ == '__main__':
-    app.secret_key = 'your_secret_key'
-    app.run(debug=True)
-
-if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
 
 
 
