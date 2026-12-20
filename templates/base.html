@@ -3,27 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}My Portfolio{% endblock %}</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>{% block title %}Ahmed Mahmood | Portfolio{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+
     <header>
         <h1>Ahmed Mahmood</h1>
-        <p>Cybersecurity & Python Developer</p>
+        <p>Cybersecurity | Software Development | IT Infrastructure</p>
+
         <nav>
-            <a href="/">Home</a> |
-            <a href="/about">About</a> |
-            <a href="/projects">Projects</a> |
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/projects">Projects</a>
             <a href="/contact">Contact</a>
         </nav>
     </header>
 
-    <section>
+    <main>
         {% block content %}{% endblock %}
-    </section>
+    </main>
 
     <footer>
-        <p>Contact: hamoodys2@hotmail.com | <a href="https://linkedin.com/in/-ahmed-mahmood">LinkedIn</a></p>
+        <p>Ahmed Mahmood | Professional Portfolio</p>
+        <a href="mailto:hamoodys2@hotmail.com">Email</a>
+        <a href="https://linkedin.com/in/-ahmed-mahmood">LinkedIn</a>
+        <a href="https://github.com/hamoodys2">GitHub</a>
     </footer>
+
 </body>
 </html>
