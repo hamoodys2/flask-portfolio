@@ -1,29 +1,198 @@
-/* Basic styling for the portfolio website */
+/* Global styling */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
-    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
     margin: 0;
-    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
 }
 
+/* Header */
 header {
-    background-color: #007bff;
-    color: white;
-    padding: 20px;
-    font-size: 24px;
+    background-color: #111827;
+    text-align: center;
+    padding: 40px 20px 25px;
+    border-bottom: 1px solid #334155;
 }
 
-section {
-    margin: 20px;
+header h1 {
+    font-size: 36px;
+    color: #ffffff;
+    margin: 0;
 }
 
-footer {
-    background-color: #222;
+header p {
+    color: #93c5fd;
+    font-size: 17px;
+    margin: 10px 0 25px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background-color: #2563eb;
     color: white;
-    padding: 10px;
-    position: fixed;
+}
+
+/* Main content */
+main {
+    flex: 1;
     width: 100%;
-    bottom: 0;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+h2 {
+    font-size: 30px;
+    color: #ffffff;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #93c5fd;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+a {
+    color: #93c5fd;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+/* Project cards */
+section {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-left: 4px solid #3b82f6;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+section h3 {
+    margin-top: 0;
+}
+
+/* Contact form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    padding: 25px;
+    background-color: #1e293b;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #3b82f6;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Footer */
+footer {
+    background-color: #111827;
+    padding: 25px 15px;
+    text-align: center;
+    border-top: 1px solid #334155;
+}
+
+footer a {
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+    }
+
+    main {
+        padding: 0 15px;
+        margin: 25px auto;
+    }
+
+    section,
+    form {
+        padding: 15px;
+    }
 }
