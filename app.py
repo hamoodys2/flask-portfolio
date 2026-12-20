@@ -1,19 +1,10 @@
-from flask import Flask, render_template, request, flash
-from flask_mail import Mail, Message
+from flask import Flask, render_template
 import os
 
 app = Flask(__name__)
 
 app.secret_key = os.getenv('SECRET_KEY')
 
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
-app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
-app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_USERNAME')
-
-mail = Mail(app)
 
 projects = [
     {"name": "Flask Portfolio", "url": "https://github.com/hamoodys2/flask-portfolio", "description": "A personal portfolio built with Flask."},
@@ -34,26 +25,8 @@ def about():
 def projects_page():
     return render_template('projects.html', projects=projects)
 
-@app.route('/contact', methods=['GET', 'POST'])
+@app.route('/contact')
 def contact():
-    if request.method == 'POST':
-        name = request.form['name']
-        email = request.form['email']
-        message = request.form['message']
-
-        msg = Message(subject=f"New Contact Form Submission from {name}",
-                      sender=app.config['MAIL_USERNAME'],
-                      reply_to=email,
-                      recipients=['hamoodys2@gmail.com'],
-                      body=f"Name: {name}\nEmail: {email}\n\nMessage:\n{message}")
-
-        try:
-            mail.send(msg)
-            flash("Message sent successfully!", "success")
-        except Exception as e:
-            flash("Error sending message. Please try again later.", "danger")
-            print(e)
-
     return render_template('contact.html')
 
 if __name__ == '__main__':
